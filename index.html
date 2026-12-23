@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reelmaker: AI video generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Reelmaker</h1>
+    <span id="modeNote"></span>
+  </header>
+
+  <main>
+    <form id="form" class="panel" novalidate>
+      <label for="prompt">Describe your video</label>
+      <textarea id="prompt" rows="5" maxlength="500" placeholder="A paper boat drifting down a city street after monsoon rain"></textarea>
+      <small id="count">0 / 500</small>
+
+      <fieldset>
+        <legend>Style</legend>
+        <div id="styles" class="styles"></div>
+      </fieldset>
+
+      <div class="row">
+        <label>Length
+          <select id="duration">
+            <option value="4">4 seconds</option>
+            <option value="6" selected>6 seconds</option>
+            <option value="8">8 seconds</option>
+          </select>
+        </label>
+        <label>Shape
+          <select id="aspect">
+            <option value="16:9">Wide 16:9</option>
+            <option value="9:16">Tall 9:16</option>
+            <option value="1:1">Square 1:1</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="generate" class="primary" type="submit">Generate video</button>
+      <button id="cancel" type="button" hidden>Cancel generation</button>
+    </form>
+
+    <section class="output">
+      <div id="player" class="player" tabindex="0" aria-label="Video player">
+        <div class="screen">
+          <video id="video" playsinline preload="metadata"></video>
+          <p id="empty">Your video will play here. Write a prompt, pick a style, then generate.</p>
+        </div>
+        <div class="controls">
+          <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+          <button type="button" id="play">Play</button>
+          <button type="button" id="back">−2s</button>
+          <button type="button" id="fwd">+2s</button>
+          <span id="time">0:00 / 0:00</span>
+          <button type="button" id="mute">Mute</button>
+          <input id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+          <select id="speed" aria-label="Playback speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+          <button type="button" id="loop" aria-pressed="false">Loop</button>
+          <button type="button" id="full">Fullscreen</button>
+        </div>
+      </div>
+
+      <div class="progress">
+        <ol id="steps">
+          <li data-step="validating">Check prompt</li>
+          <li data-step="queued">Queue</li>
+          <li data-step="rendering">Render</li>
+          <li data-step="finalizing">Finish</li>
+          <li data-step="ready">Ready</li>
+        </ol>
+        <progress id="bar" max="100" value="0"></progress>
+        <p id="status" role="status">Ready when you are.</p>
+      </div>
+
+      <button type="button" id="download" class="primary" disabled>Download video</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
